@@ -25,6 +25,12 @@ export default defineType({
       type: 'array',
       of: [{type: 'reference', to: {type: 'photograph'}}],
     }),
+    defineField({
+      name: 'smugmugNodeId',
+      title: 'SmugMug Node ID',
+      type: 'string',
+      hidden: true,
+    }),
   ],
   preview: {
     select: {

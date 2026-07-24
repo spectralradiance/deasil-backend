@@ -26,6 +26,13 @@ async function buildAuthHeader(
   tokenSecret?: string,
   extraParams: Record<string, string> = {},
 ): Promise<string> {
+  // Per OAuth 1.0a spec, query params from the URL must be included in the
+  // parameter string for signing, and the base URL must have no query string.
+  const urlObj = new URL(url)
+  const baseUrl = `${urlObj.protocol}//${urlObj.host}${urlObj.pathname}`
+  const queryParams: Record<string, string> = {}
+  urlObj.searchParams.forEach((v, k) => { queryParams[k] = v })
+
   const oauthParams: Record<string, string> = {
     oauth_consumer_key: consumerKey,
     oauth_nonce: Math.random().toString(36).slice(2) + Date.now().toString(36),
@@ -36,13 +43,13 @@ async function buildAuthHeader(
   }
   if (token) oauthParams.oauth_token = token
 
-  const allParams = {...oauthParams}
+  const allParams = {...queryParams, ...oauthParams}
   const paramString = Object.keys(allParams)
     .sort()
     .map((k) => `${rfc3986(k)}=${rfc3986(allParams[k])}`)
     .join('&')
 
-  const signatureBase = [method.toUpperCase(), rfc3986(url), rfc3986(paramString)].join('&')
+  const signatureBase = [method.toUpperCase(), rfc3986(baseUrl), rfc3986(paramString)].join('&')
 
   const signingKey = `${encodeURIComponent(consumerSecret)}&${encodeURIComponent(tokenSecret ?? '')}`
   oauthParams.oauth_signature = await hmacSha1(signingKey, signatureBase)
@@ -76,6 +83,17 @@ export interface SmugMugAlbum {
   Name: string
   UrlPath: string
   Uris: {AlbumImages: {Uri: string}}
+}
+
+export interface SmugMugNode {
+  NodeID: string
+  Name: string
+  UrlPath: string
+  Type: 'Album' | 'Folder' | 'Page'
+  Uris: {
+    ChildNodes?: {Uri: string}
+    Album?: {Uri: string}
+  }
 }
 
 export interface SmugMugMetadata {
@@ -191,6 +209,27 @@ export class SmugMugClient {
     return data.Album ?? []
   }
 
+  // Returns the ChildNodes URI for the user's root node, used to start tree traversal.
+  async getUserRootChildNodesUri(username: string): Promise<string> {
+    const userData = await this.get(`/api/v2/user/${username}`)
+    const nodeUri: string = userData.User.Uris.Node.Uri
+    const nodeData = await this.get(nodeUri)
+    return nodeData.Node.Uris.ChildNodes.Uri
+  }
+
+  // Fetches the direct children of a folder node.
+  // SmugMug returns the list under either "NodeList" or "Node" depending on context.
+  async getNodeChildren(childNodesUri: string): Promise<SmugMugNode[]> {
+    const data = await this.get(`${childNodesUri}?count=500`)
+    return data.NodeList ?? data.Node ?? []
+  }
+
+  // Fetches full album details (including AlbumImages URI) from an album node URI.
+  async getAlbumByUri(albumUri: string): Promise<SmugMugAlbum> {
+    const data = await this.get(albumUri)
+    return data.Album
+  }
+
   async getAlbumImages(albumImagesUri: string): Promise<SmugMugPhoto[]> {
     const data = await this.get(albumImagesUri)
     return data.AlbumImage ?? []
@@ -207,6 +246,21 @@ export class SmugMugClient {
       return data.ImageMetadata ?? {}
     } catch {
       return {}
+    }
+  }
+
+  // Returns watermarked CDN size entries sorted largest-first, excluding the
+  // unwatermarked original. Each entry has a Url, Width, and Height.
+  async getImageSizeDetails(imageUri: string): Promise<{Url: string; Width: number; Height: number}[]> {
+    try {
+      const data = await this.get(`${imageUri}!sizedetails`)
+      const details: Record<string, any> = data.ImageSizeDetails ?? {}
+      return Object.entries(details)
+        .filter(([key, val]) => key !== 'ImageSizeOriginal' && val?.Url && val?.Width)
+        .map(([, val]) => ({Url: val.Url as string, Width: val.Width as number, Height: val.Height as number}))
+        .sort((a, b) => b.Width - a.Width)
+    } catch {
+      return []
     }
   }
 }

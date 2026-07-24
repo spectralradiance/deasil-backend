@@ -58,6 +58,18 @@ export default defineType({
       type: 'datetime',
     }),
     defineField({
+      name: 'width',
+      title: 'Width',
+      type: 'number',
+      hidden: true,
+    }),
+    defineField({
+      name: 'height',
+      title: 'Height',
+      type: 'number',
+      hidden: true,
+    }),
+    defineField({
       name: 'sourceUrl',
       title: 'Source URL',
       type: 'url',

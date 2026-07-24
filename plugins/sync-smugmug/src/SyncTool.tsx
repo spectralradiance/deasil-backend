@@ -1,6 +1,6 @@
 import React, {useCallback, useEffect, useState} from 'react'
 import {useClient} from 'sanity'
-import {SmugMugClient, SmugMugCredentials, SmugMugMetadata} from './smugmugApi'
+import {SmugMugClient, SmugMugCredentials, SmugMugMetadata, SmugMugNode} from './smugmugApi'
 
 const STORAGE_KEY = 'smugmug_credentials'
 
@@ -19,10 +19,15 @@ function saveCredentials(creds: Partial<SmugMugCredentials>) {
 type Step = 'configure' | 'authorize' | 'sync'
 
 interface SyncResult {
-  albumName: string
-  status: 'pending' | 'syncing' | 'done' | 'error'
+  id: string
+  name: string
+  type: 'folder' | 'album'
+  depth: number
+  status: 'syncing' | 'done' | 'error'
   message?: string
 }
+
+type SyncRef = {_type: 'reference'; _ref: string; _key: string}
 
 export function SyncTool() {
   const client = useClient({apiVersion: '2024-01-01'})
@@ -113,77 +118,125 @@ export function SyncTool() {
     }
     setError(null)
     setIsSyncing(true)
-    setStatus('Fetching albums from SmugMug...')
+    setSyncResults([])
+    setStatus('Fetching gallery tree from SmugMug...')
 
     const smugmug = new SmugMugClient({apiKey, apiSecret, accessToken, accessTokenSecret})
 
-    try {
-      const albums = await smugmug.getAlbums(username)
-      setSyncResults(albums.map((a) => ({albumName: a.Name, status: 'pending'})))
-      setStatus(`Found ${albums.length} album(s). Starting sync...`)
+    const syncAlbumNode = async (node: SmugMugNode, depth: number): Promise<SyncRef | null> => {
+      if (!node.Uris.Album?.Uri) return null
+      const resultId = node.NodeID
+      setSyncResults((prev) => [...prev, {id: resultId, name: node.Name, type: 'album', depth, status: 'syncing'}])
 
-      for (let i = 0; i < albums.length; i++) {
-        const album = albums[i]
-        setSyncResults((prev) => prev.map((r, idx) => (idx === i ? {...r, status: 'syncing'} : r)))
+      try {
+        const album = await smugmug.getAlbumByUri(node.Uris.Album.Uri)
+        const photos = await smugmug.getAlbumImages(album.Uris.AlbumImages.Uri)
+        const photoRefs: SyncRef[] = []
 
-        try {
-          const photos = await smugmug.getAlbumImages(album.Uris.AlbumImages.Uri)
-          const photoReferences: {_type: string; _ref: string; _key: string}[] = []
+        for (const photo of photos) {
+          const imageDetails = await smugmug.getImageDetails(photo.Uris.Image.Uri)
+          const metadata: SmugMugMetadata = await smugmug.getImageMetadata(photo.Uris.Image.Uri)
 
-          for (const photo of photos) {
-            const imageDetails = await smugmug.getImageDetails(photo.Uris.Image.Uri)
+          const rawName = photo.Title || imageDetails.Title || photo.FileName || ''
+          const title = rawName.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ').trim() || photo.ImageKey
+          const captureDateTime = imageDetails.DateTimeOriginal || undefined
 
-            // Fetch metadata via the versioned image URI (e.g. /api/v2/image/jPPKD2c-1)
-            let metadata: SmugMugMetadata = {}
-            metadata = await smugmug.getImageMetadata(photo.Uris.Image.Uri)
+          // Use the watermarked CDN URL capped at 1600px instead of the
+          // unwatermarked ArchivedUri (original download).
+          const sizes = await smugmug.getImageSizeDetails(photo.Uris.Image.Uri)
+          const bestSize = sizes.find((s) => s.Width <= 1600) ?? sizes[0]
+          const sourceUrl = bestSize?.Url ?? imageDetails.ArchivedUri
 
-            // Prefer Title, then FileName without extension, then ImageKey
-            const rawName = photo.Title || imageDetails.Title || photo.FileName || ''
-            const title = rawName.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ').trim() || photo.ImageKey
-
-            // DateTimeOriginal is already ISO 8601 on the Image response
-            const captureDateTime = imageDetails.DateTimeOriginal || undefined
-
-            const sanityPhoto: Record<string, any> = {
-              _type: 'photograph',
-              _id: `smugmug-photo-${photo.ImageKey}`,
-              title,
-              slug: {_type: 'slug', current: photo.ImageKey},
-              sourceUrl: imageDetails.ArchivedUri,
-            }
-            if (metadata.Aperture) sanityPhoto.aperture = `f/${metadata.Aperture}`
-            if (metadata.Exposure) sanityPhoto.shutterSpeed = metadata.Exposure
-            if (metadata.FocalLength) {
-              const fl = parseFloat(metadata.FocalLength)
-              if (!isNaN(fl)) sanityPhoto.focalLength = fl
-            }
-            if (metadata.Model) sanityPhoto.cameraBody = [metadata.Make, metadata.Model].filter(Boolean).join(' ')
-            if (metadata.Lens) sanityPhoto.cameraLens = metadata.Lens
-            if (captureDateTime) sanityPhoto.captureDateTime = captureDateTime
-
-            await client.createOrReplace(sanityPhoto)
-            photoReferences.push({_type: 'reference', _ref: sanityPhoto._id, _key: sanityPhoto._id})
+          const sanityPhoto: Record<string, any> = {
+            _type: 'photograph',
+            _id: `smugmug-photo-${photo.ImageKey}`,
+            title,
+            slug: {_type: 'slug', current: photo.ImageKey},
+            sourceUrl,
           }
-
-          const sanityAlbum = {
-            _type: 'album',
-            _id: `smugmug-album-${album.AlbumKey}`,
-            title: album.Name,
-            slug: {_type: 'slug', current: album.UrlPath.replace(/^\//, '') || album.AlbumKey},
-            photographs: photoReferences,
+          if (bestSize?.Width) sanityPhoto.width = bestSize.Width
+          if (bestSize?.Height) sanityPhoto.height = bestSize.Height
+          if (metadata.Aperture) sanityPhoto.aperture = `f/${metadata.Aperture}`
+          if (metadata.Exposure) sanityPhoto.shutterSpeed = metadata.Exposure
+          if (metadata.FocalLength) {
+            const fl = parseFloat(metadata.FocalLength)
+            if (!isNaN(fl)) sanityPhoto.focalLength = fl
           }
+          if (metadata.Model) sanityPhoto.cameraBody = [metadata.Make, metadata.Model].filter(Boolean).join(' ')
+          if (metadata.Lens) sanityPhoto.cameraLens = metadata.Lens
+          if (captureDateTime) sanityPhoto.captureDateTime = captureDateTime
 
-          await client.createOrReplace(sanityAlbum)
-          setSyncResults((prev) =>
-            prev.map((r, idx) => (idx === i ? {...r, status: 'done', message: `${photos.length} photo(s) synced`} : r)),
-          )
-        } catch (err: any) {
-          setSyncResults((prev) =>
-            prev.map((r, idx) => (idx === i ? {...r, status: 'error', message: err.message} : r)),
-          )
+          await client.createOrReplace(sanityPhoto)
+          photoRefs.push({_type: 'reference', _ref: sanityPhoto._id, _key: sanityPhoto._id})
+        }
+
+        const albumId = `smugmug-album-${album.AlbumKey}`
+        await client.createOrReplace({
+          _type: 'album',
+          _id: albumId,
+          title: album.Name,
+          slug: {_type: 'slug', current: album.UrlPath.replace(/^\//, '') || album.AlbumKey},
+          smugmugNodeId: node.NodeID,
+          photographs: photoRefs,
+        })
+
+        setSyncResults((prev) =>
+          prev.map((r) => r.id === resultId ? {...r, status: 'done', message: `${photos.length} photo(s)`} : r),
+        )
+        return {_type: 'reference', _ref: albumId, _key: albumId}
+      } catch (err: any) {
+        setSyncResults((prev) =>
+          prev.map((r) => r.id === resultId ? {...r, status: 'error', message: err.message} : r),
+        )
+        return null
+      }
+    }
+
+    const syncChildren = async (childNodesUri: string, depth: number): Promise<SyncRef[]> => {
+      const nodes = await smugmug.getNodeChildren(childNodesUri)
+      const refs: SyncRef[] = []
+
+      for (const node of nodes) {
+        if (node.Type === 'Album') {
+          const ref = await syncAlbumNode(node, depth)
+          if (ref) refs.push(ref)
+        } else if (node.Type === 'Folder') {
+          const resultId = node.NodeID
+          setSyncResults((prev) => [...prev, {id: resultId, name: node.Name, type: 'folder', depth, status: 'syncing'}])
+
+          try {
+            const childRefs = node.Uris.ChildNodes?.Uri
+              ? await syncChildren(node.Uris.ChildNodes.Uri, depth + 1)
+              : []
+
+            const folderId = `smugmug-node-${node.NodeID}`
+            await client.createOrReplace({
+              _type: 'folder',
+              _id: folderId,
+              title: node.Name,
+              slug: {_type: 'slug', current: node.UrlPath.replace(/^\//, '') || node.NodeID},
+              smugmugNodeId: node.NodeID,
+              children: childRefs,
+            })
+
+            setSyncResults((prev) =>
+              prev.map((r) => r.id === resultId ? {...r, status: 'done', message: `${childRefs.length} child(ren)`} : r),
+            )
+            refs.push({_type: 'reference', _ref: folderId, _key: folderId})
+          } catch (err: any) {
+            setSyncResults((prev) =>
+              prev.map((r) => r.id === resultId ? {...r, status: 'error', message: err.message} : r),
+            )
+          }
         }
       }
 
+      return refs
+    }
+
+    try {
+      const rootChildNodesUri = await smugmug.getUserRootChildNodesUri(username)
+      await syncChildren(rootChildNodesUri, 0)
       setStatus('Sync complete!')
     } catch (err: any) {
       setError(`Sync failed: ${err.message}`)
@@ -337,16 +390,17 @@ export function SyncTool() {
             <table style={{width: '100%', borderCollapse: 'collapse'}}>
               <thead>
                 <tr style={{background: '#f5f5f5'}}>
-                  <th style={{textAlign: 'left', padding: '8px 12px', border: '1px solid #ddd'}}>Album</th>
+                  <th style={{textAlign: 'left', padding: '8px 12px', border: '1px solid #ddd'}}>Name</th>
                   <th style={{textAlign: 'left', padding: '8px 12px', border: '1px solid #ddd'}}>Status</th>
                 </tr>
               </thead>
               <tbody>
                 {syncResults.map((r) => (
-                  <tr key={r.albumName}>
-                    <td style={{padding: '8px 12px', border: '1px solid #ddd'}}>{r.albumName}</td>
+                  <tr key={r.id} style={{background: r.type === 'folder' ? '#fafafa' : '#fff'}}>
+                    <td style={{padding: '8px 12px', paddingLeft: `${12 + r.depth * 24}px`, border: '1px solid #ddd'}}>
+                      {r.type === 'folder' ? '📁' : '🖼️'} {r.name}
+                    </td>
                     <td style={{padding: '8px 12px', border: '1px solid #ddd'}}>
-                      {r.status === 'pending' && '⏳ Pending'}
                       {r.status === 'syncing' && '🔄 Syncing…'}
                       {r.status === 'done' && `✅ ${r.message}`}
                       {r.status === 'error' && `❌ ${r.message}`}
