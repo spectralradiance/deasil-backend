@@ -6,7 +6,14 @@ For each photo in a published collection it
   2. makes sure a species document exists for each species keyword, and a
      location document for the place and each of its parents,
   3. creates or updates the photograph document: image, title, caption, camera
-     data, species, location, tags.
+     data, species, location, tags,
+  4. adds the photograph to the gallery its published collection stands for.
+
+Galleries mirror the publish service's own tree: a published collection is an
+album, a collection set is a folder. A collection whose name matches an existing
+album in the same folder (for example Animals > Birds, from the SmugMug days)
+is that album; otherwise a new one is created. The default collection is not a
+gallery: its photos appear only under their species and places.
 
 The photo's Lightroom UUID is the key. A photograph already in Sanity with that
 UUID (for example one imported from SmugMug and linked by the species import) is
@@ -16,7 +23,7 @@ Species and location descriptions are written in Sanity Studio and are never
 touched from here.
 ]]
 
-local LrDate = import "LrDate"
+local LrApplication = import "LrApplication"
 local LrFileUtils = import "LrFileUtils"
 local LrPathUtils = import "LrPathUtils"
 local LrTasks = import "LrTasks"
@@ -50,7 +57,7 @@ function provider.getCollectionBehaviorInfo()
 		defaultCollectionName = "deasil.org",
 		defaultCollectionCanBeDeleted = false,
 		canAddCollection = true,
-		maxCollectionSetDepth = 0,
+		maxCollectionSetDepth = 3,
 	}
 end
 
@@ -291,11 +298,110 @@ local function mutationsFor(settings, photo, assetId)
 	return mutations, docId, slug
 end
 
+-- Galleries ---------------------------------------------------------------
+
+local function siteUrl(settings)
+	return (string.gsub(settings.siteUrl or "", "/+$", ""))
+end
+
+-- Picks { id, slug } out of a query reply whose result is {_id, "slug": ...}.
+local function idAndSlug(body)
+	local id = string.match(body, '"_id"%s*:%s*"([^"]+)"')
+	if not id then
+		return nil
+	end
+	return { id = id, slug = string.match(body, '"slug"%s*:%s*"([^"]+)"') }
+end
+
+-- Finds the folder or album with this title inside the given parent folder, or
+-- at the top (in no folder at all) when there is no parent.
+local function findNode(settings, nodeType, title, parent)
+	local where = parent and "_id in *[_id == $parent][0].children[]._ref"
+		or 'count(*[_type == "folder" && references(^._id)]) == 0'
+	local body = Sanity.query(
+		settings,
+		"*[_type == $type && title == $title && " .. where .. '][0]{_id, "slug": coalesce(slug.current, slug)}',
+		{ type = nodeType, title = title, parent = parent and parent.id or "" }
+	)
+	return idAndSlug(body)
+end
+
+-- Appends a reference to an array field unless it is already there.
+local function addReference(settings, docId, field, refId)
+	local body = Sanity.query(
+		settings,
+		"count(*[_id == $doc && $ref in " .. field .. "[]._ref])",
+		{ doc = docId, ref = refId }
+	)
+	if string.match(body, '"result"%s*:%s*0') then
+		Sanity.mutate(settings, {
+			{
+				patch = {
+					id = docId,
+					setIfMissing = { [field] = Sanity.EMPTY_ARRAY },
+					insert = { after = field .. "[-1]", items = { refTo(refId, true) } },
+				},
+			},
+		})
+	end
+end
+
+-- Finds or creates one level of the gallery tree and returns { id, slug }.
+local function ensureNode(settings, nodeType, name, parent, slugParts)
+	local node = findNode(settings, nodeType, name, parent)
+	if not node then
+		local slug = Keywords.slugify(name)
+		node = {
+			id = nodeType .. "-" .. table.concat(slugParts, "--"),
+			slug = parent and parent.slug and (parent.slug .. "/" .. slug) or table.concat(slugParts, "/"),
+		}
+		Sanity.mutate(settings, {
+			{
+				createIfNotExists = {
+					_id = node.id,
+					_type = nodeType,
+					title = name,
+					slug = { _type = "slug", current = node.slug },
+				},
+			},
+		})
+	end
+	if parent then
+		addReference(settings, parent.id, "children", node.id)
+	end
+	return node
+end
+
+-- The album a published collection stands for, creating it and its folders if
+-- needed. Returns nil for the default collection.
+local function ensureAlbum(settings, exportContext)
+	local info = exportContext.publishedCollectionInfo
+	if not info or info.isDefaultCollection then
+		return nil
+	end
+
+	local parent, slugParts = nil, {}
+	for _, set in ipairs(info.parents or {}) do
+		table.insert(slugParts, Keywords.slugify(set.name))
+		parent = ensureNode(settings, "folder", set.name, parent, slugParts)
+	end
+	table.insert(slugParts, Keywords.slugify(info.name))
+	local album = ensureNode(settings, "album", info.name, parent, slugParts)
+
+	exportContext.exportSession:recordRemoteCollectionId(album.id)
+	if album.slug then
+		exportContext.exportSession:recordRemoteCollectionUrl(siteUrl(settings) .. "/photos/" .. album.slug)
+	end
+	return album
+end
+
 -- Publish service callbacks -------------------------------------------------
 
 function provider.processRenderedPhotos(functionContext, exportContext)
 	local settings = exportContext.propertyTable
 	Sanity.checkSettings(settings)
+
+	local album = ensureAlbum(settings, exportContext)
 
 	local count = exportContext.exportSession:countRenditions()
 	local progress = exportContext:configureProgress {
@@ -314,8 +420,11 @@ function provider.processRenderedPhotos(functionContext, exportContext)
 				local assetId = Sanity.uploadImage(settings, pathOrMessage, LrPathUtils.leafName(pathOrMessage))
 				local mutations, docId, slug = mutationsFor(settings, photo, assetId)
 				Sanity.mutate(settings, mutations)
+				if album then
+					addReference(settings, album.id, "photographs", docId)
+				end
 				rendition:recordPublishedPhotoId(docId)
-				rendition:recordPublishedPhotoUrl(string.gsub(settings.siteUrl or "", "/+$", "") .. "/photos/" .. slug)
+				rendition:recordPublishedPhotoUrl(siteUrl(settings) .. "/photos/" .. slug)
 			end)
 			LrFileUtils.delete(pathOrMessage)
 			if not ok then
@@ -325,15 +434,55 @@ function provider.processRenderedPhotos(functionContext, exportContext)
 	end
 end
 
--- Removing a photo from a published collection deletes its photograph document.
--- Sanity refuses while an album still lists the photo; take it out of the album
--- in Studio first. The image asset and the species documents are left alone.
-function provider.deletePhotosFromPublishedCollection(publishSettings, arrayOfPhotoIds, deletedCallback)
+-- Removing a photo from a published collection takes it out of that gallery.
+-- The photograph document itself is deleted only once no gallery lists it. The
+-- image asset and the species and location documents are always left alone.
+function provider.deletePhotosFromPublishedCollection(publishSettings, arrayOfPhotoIds, deletedCallback, localCollectionId)
 	Sanity.checkSettings(publishSettings)
+	local collection = localCollectionId
+		and LrApplication.activeCatalog():getPublishedCollectionByLocalIdentifier(localCollectionId)
+	local albumId = collection and collection:getRemoteId()
+
 	for _, id in ipairs(arrayOfPhotoIds) do
-		Sanity.mutate(publishSettings, { { delete = { id = id } } })
+		if albumId and albumId ~= "" then
+			Sanity.mutate(publishSettings, {
+				{ patch = { id = albumId, unset = { 'photographs[_ref=="' .. id .. '"]' } } },
+			})
+		end
+		local body = Sanity.query(publishSettings, 'count(*[_type == "album" && references($id)])', { id = id })
+		if string.match(body, '"result"%s*:%s*0') then
+			Sanity.mutate(publishSettings, { { delete = { id = id } } })
+		end
 		deletedCallback(id)
 	end
+end
+
+-- Renaming a published collection renames its gallery. The gallery keeps its
+-- address on the site.
+function provider.renamePublishedCollection(publishSettings, info)
+	local albumId = info.publishedCollection and info.publishedCollection:getRemoteId()
+	if albumId and albumId ~= "" and info.name then
+		Sanity.checkSettings(publishSettings)
+		Sanity.mutate(publishSettings, { { patch = { id = albumId, set = { title = info.name } } } })
+	end
+end
+
+-- Deleting a published collection deletes its gallery: the album is taken out
+-- of its folder and removed. The photographs stay, under their species and
+-- places and in any other gallery.
+function provider.deletePublishedCollection(publishSettings, info)
+	local albumId = info.remoteId
+	if not albumId or albumId == "" then
+		return
+	end
+	Sanity.checkSettings(publishSettings)
+	local body = Sanity.query(publishSettings, '*[_type == "folder" && references($id)]._id', { id = albumId })
+	local mutations = {}
+	for folderId in string.gmatch(string.match(body, '"result"%s*:%s*%[(.-)%]') or "", '"([^"]+)"') do
+		table.insert(mutations, { patch = { id = folderId, unset = { 'children[_ref=="' .. albumId .. '"]' } } })
+	end
+	table.insert(mutations, { delete = { id = albumId } })
+	Sanity.mutate(publishSettings, mutations)
 end
 
 return provider

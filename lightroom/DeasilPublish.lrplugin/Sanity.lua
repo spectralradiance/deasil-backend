@@ -25,9 +25,14 @@ local function escapeChar(c)
 end
 
 -- A table with a first element is an array; any other table is an object.
--- Never pass an empty table: leave the key out instead.
+-- An empty table would come out as {}; use S.EMPTY_ARRAY where [] is meant.
+S.EMPTY_ARRAY = {}
+
 function S.encode(value)
 	local t = type(value)
+	if value == S.EMPTY_ARRAY then
+		return "[]"
+	end
 	if t == "nil" then
 		return "null"
 	elseif t == "boolean" then

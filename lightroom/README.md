@@ -14,12 +14,32 @@ dataset behind deasil.org. No SmugMug in between.
    - **Metadata**: pick "Remove Location Info" unless you want GPS inside the
      file itself. The separate "Publish GPS coordinates" box controls whether
      coordinates are stored on the photograph document.
-3. Drag photos into the "deasil.org" collection, or make a smart collection in
-   the service with the rule Keywords → contains → `Publish`. Press Publish.
+3. Set up galleries (below), add photos, and press Publish.
+
+## Galleries
+
+The publish service's own tree is the site's gallery tree, as it was with
+SmugMug: a published collection is an album, a collection set is a folder (up to
+three deep).
+
+- A collection whose name matches an existing album in the same folder **is**
+  that album. To keep publishing into today's galleries, recreate their names
+  exactly: a set `Animals` holding collections `Birds`, `Bugs`, `Mammal`…;
+  a set `Plants & Fungi` holding `Ferns`, `Trees`…; a set `Environment`
+  holding `Forest`, `Sky`…
+- A name that matches nothing creates a new album or folder. The photos page
+  lists only the folders Animals, Plants & Fungi and Environment, so a new
+  top-level set needs adding to `FOLDER_ORDER` in the site's `photos/page.tsx`.
+- Smart collections work too, e.g. Keywords → contains → `Bird`.
+- The default "deasil.org" collection is not a gallery. Photos published from
+  it appear only under their species and places. A smart collection there with
+  Keywords → contains → `Publish` sends everything you've marked.
+- A new photo goes at the end of its album. Reorder in Studio.
 
 ## What a publish does
 
 - Uploads the JPEG as a Sanity image asset.
+- Adds the photograph to its collection's album, if it isn't there already.
 - Creates or updates the photograph, keyed by the photo's Lightroom UUID. A
   photograph already in Sanity with that UUID (one that came from SmugMug and
   was linked by `npm run species-import`) is updated in place.
@@ -33,8 +53,12 @@ dataset behind deasil.org. No SmugMug in between.
 - Title: Lightroom's title, else the species name, else the existing title.
 
 Changing a published photo's title, caption, keywords, GPS or capture date marks
-it Modified. Removing it from the collection deletes the photograph document
-(take it out of any album in Studio first).
+it Modified.
+
+Removing a photo from a collection takes it out of that gallery; the photograph
+itself is deleted only once no gallery lists it. Renaming a collection renames
+its gallery (the address stays). Deleting a collection deletes the gallery but
+not its photographs.
 
 Species and location descriptions are written in Studio and never overwritten.
 
