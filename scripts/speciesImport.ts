@@ -209,6 +209,45 @@ async function main() {
     })
   }
 
+  // ── Species whose keyword is gone or became a group ────────────────────────
+  // A species document no longer in species.json is deleted, unless someone has
+  // written a description for it. Photos that pointed at it lose that link; if
+  // the keyword is now a group (e.g. "Moss" got child species), they are filed
+  // under that group instead.
+  type Stale = {
+    _id: string
+    title: string
+    keywordPath?: string
+    hasDescription: boolean
+    photos: {_id: string; speciesGroupSlugs?: string[]}[]
+  }
+  const stale = await client.fetch<Stale[]>(
+    `*[_type == "species" && !(_id in $ids) && !(_id in path("drafts.**"))]{
+      _id, title, keywordPath, "hasDescription": defined(description),
+      "photos": *[_type == "photograph" && references(^._id)]{_id, speciesGroupSlugs}
+    }`,
+    {ids: [...seenIds.keys()]},
+  )
+  const allPaths = entries.map((e) => e.keyword_path)
+  const kept: Stale[] = []
+  for (const s of stale) {
+    const isGroup = !!s.keywordPath && allPaths.some((p) => p.startsWith(s.keywordPath + SEP))
+    const groupSlugs = isGroup ? cumulativeSlugs(s.keywordPath!.split(SEP)) : []
+    for (const p of s.photos) {
+      mutations.push({
+        patch: {
+          id: p._id,
+          unset: [`species[_ref == "${s._id}"]`],
+          ...(groupSlugs.length
+            ? {set: {speciesGroupSlugs: [...new Set([...(p.speciesGroupSlugs ?? []), ...groupSlugs])]}}
+            : {}),
+        },
+      })
+    }
+    if (s.hasDescription) kept.push(s)
+    else mutations.push({delete: {id: s._id}})
+  }
+
   console.log(`  ${seenIds.size} species documents`)
   console.log(`  ${locations.size} location documents`)
   console.log(`  ${linked} photographs already in Sanity to link to their species`)
@@ -217,6 +256,13 @@ async function main() {
     console.log(`    ${missing.slice(0, 10).join(', ')}${missing.length > 10 ? ', …' : ''}`)
   }
   console.log(`  ${entries.filter((e) => e.match === 'check').length} species still marked "check"`)
+  if (stale.length) {
+    console.log(`  ${stale.length - kept.length} species no longer in Lightroom to delete:`)
+    for (const s of stale.filter((x) => !kept.includes(x)))
+      console.log(`    ${s.keywordPath ?? s.title} (${s.photos.length} photos unlinked)`)
+  }
+  for (const s of kept)
+    console.log(`  kept ${s.keywordPath ?? s.title}: not in Lightroom any more, but it has a description`)
 
   if (!write) {
     console.log('\nDry run. Nothing was written. Add --write to apply.')

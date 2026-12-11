@@ -142,8 +142,9 @@ local function cameraBody(photo)
 	return model or make
 end
 
--- Lightroom gives the capture time without a zone. It's stored as if it were
--- UTC, which is also how the photos imported from SmugMug were stored.
+-- Stored as a UTC instant, like the photos imported from SmugMug. Lightroom
+-- usually gives the camera's clock time with no zone; that is read as this
+-- computer's time zone (daylight saving included) and converted to UTC.
 local function captureTime(photo)
 	local iso = nonEmpty(photo:getRawMetadata("dateTimeOriginalISO8601"))
 	if not iso then
@@ -152,10 +153,18 @@ local function captureTime(photo)
 	if string.match(iso, "Z$") or string.match(iso, "[%+%-]%d%d:?%d%d$") then
 		return iso
 	end
-	if not string.match(iso, "T") then
+	local y, mo, d, h, mi, s = string.match(iso, "^(%d+)%-(%d+)%-(%d+)T(%d+):(%d+):?(%d*)")
+	if not y then
 		return nil
 	end
-	return iso .. "Z"
+	local ok, t = pcall(os.time, {
+		year = tonumber(y), month = tonumber(mo), day = tonumber(d),
+		hour = tonumber(h), min = tonumber(mi), sec = tonumber(s) or 0, isdst = nil,
+	})
+	if not ok or not t then -- before 1970 on Windows: keep the clock time
+		return string.format("%s-%s-%sT%s:%s:%02dZ", y, mo, d, h, mi, tonumber(s) or 0)
+	end
+	return os.date("!%Y-%m-%dT%H:%M:%SZ", t)
 end
 
 local function refTo(id, withKey)
