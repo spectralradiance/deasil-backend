@@ -7,5 +7,8 @@ return {
 		title = "Deasil (Sanity)",
 		file = "PublishService.lua",
 	},
-	VERSION = { major = 1, minor = 0, revision = 0 },
+	LrLibraryMenuItems = {
+		{ title = "Copy galleries from SmugMug", file = "CopyFromSmugMug.lua" },
+	},
+	VERSION ={ major = 1, minor = 0, revision = 0 },
 }

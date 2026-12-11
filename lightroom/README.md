@@ -36,6 +36,22 @@ three deep).
   Keywords → contains → `Publish` sends everything you've marked.
 - A new photo goes at the end of its album. Reorder in Studio.
 
+## Moving off SmugMug
+
+1. `npm run smugmug-link` (dry run, then `-- --write`) gives every photograph
+   that came from SmugMug its Lightroom UUID, read from the catalog
+   (read-only). Publishing then updates those photographs instead of making
+   copies. Run it again if you publish more to SmugMug in the meantime.
+2. Library → Plug-in Extras → **Copy galleries from SmugMug** recreates the
+   SmugMug service's sets and collections, same names and nesting, in the
+   Deasil service and adds the same photos. Nothing uploads yet, and the
+   SmugMug service isn't touched. Running it again only adds what's missing.
+3. Press Publish on the Deasil service. Each photo is uploaded to Sanity and
+   lands in its existing gallery; photos that never reached the site are added
+   at the end of their gallery.
+4. Once the site looks right, the SmugMug service can go. Photos keep their
+   SmugMug link (and the site's "Buy print" button) until that is removed.
+
 ## What a publish does
 
 - Uploads the JPEG as a Sanity image asset.
