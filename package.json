@@ -11,7 +11,8 @@
     "deploy": "sanity deploy",
     "deploy-graphql": "sanity graphql deploy",
     "smugmug-auth": "npx tsx scripts/smugmugAuth.ts",
-    "smugmug-sync": "npx tsx scripts/smugmugSync.ts"
+    "smugmug-sync": "npx tsx scripts/smugmugSync.ts",
+    "species-import": "npx tsx scripts/speciesImport.ts"
   },
   "keywords": [
     "sanity"
