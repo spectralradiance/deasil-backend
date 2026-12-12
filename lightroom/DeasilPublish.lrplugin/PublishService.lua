@@ -25,12 +25,17 @@ touched from here.
 
 local LrApplication = import "LrApplication"
 local LrFileUtils = import "LrFileUtils"
+local LrLogger = import "LrLogger"
 local LrPathUtils = import "LrPathUtils"
 local LrTasks = import "LrTasks"
 local LrView = import "LrView"
 
 local Keywords = require "Keywords"
 local Sanity = require "Sanity"
+
+-- Documents\LrClassicLogs\DeasilPublish.log
+local log = LrLogger("DeasilPublish")
+log:enable("logfile")
 
 local provider = {}
 
@@ -399,7 +404,7 @@ local function ensureAlbum(settings, exportContext)
 
 	exportContext.exportSession:recordRemoteCollectionId(album.id)
 	if album.slug then
-		exportContext.exportSession:recordRemoteCollectionUrl(siteUrl(settings) .. "/photos/" .. album.slug)
+		exportContext.exportSession:recordRemoteCollectionUrl(siteUrl(settings) .. "/photography/" .. album.slug)
 	end
 	return album
 end
@@ -410,14 +415,21 @@ function provider.processRenderedPhotos(functionContext, exportContext)
 	local settings = exportContext.propertyTable
 	Sanity.checkSettings(settings)
 
-	local album = ensureAlbum(settings, exportContext)
-
+	local info = exportContext.publishedCollectionInfo or {}
 	local count = exportContext.exportSession:countRenditions()
+	log:infof("Publishing %d photos from collection %q", count, tostring(info.name))
+	local okAlbum, album = LrTasks.pcall(ensureAlbum, settings, exportContext)
+	if not okAlbum then
+		log:errorf("Gallery lookup failed for %q: %s", tostring(info.name), tostring(album))
+		error(album)
+	end
+
 	local progress = exportContext:configureProgress {
 		title = count == 1 and "Publishing 1 photo to deasil.org"
 			or string.format("Publishing %d photos to deasil.org", count),
 	}
 
+	local published, failed = 0, 0
 	for _, rendition in exportContext:renditions { stopIfCanceled = true } do
 		local rendered, pathOrMessage = rendition:waitForRender()
 		if progress:isCanceled() then
@@ -433,14 +445,23 @@ function provider.processRenderedPhotos(functionContext, exportContext)
 					addReference(settings, album.id, "photographs", docId)
 				end
 				rendition:recordPublishedPhotoId(docId)
-				rendition:recordPublishedPhotoUrl(siteUrl(settings) .. "/photos/" .. slug)
+				rendition:recordPublishedPhotoUrl(siteUrl(settings) .. "/photography/" .. slug)
 			end)
 			LrFileUtils.delete(pathOrMessage)
-			if not ok then
+			if ok then
+				published = published + 1
+			else
+				failed = failed + 1
+				log:errorf("%s: %s", tostring(photo:getFormattedMetadata("fileName")), tostring(err))
 				rendition:uploadFailed(tostring(err))
 			end
+		else
+			failed = failed + 1
+			log:errorf("Render failed: %s", tostring(pathOrMessage))
 		end
 	end
+	log:infof("Collection %q: %d published, %d failed%s", tostring(info.name), published, failed,
+		progress:isCanceled() and ", canceled" or "")
 end
 
 -- Removing a photo from a published collection takes it out of that gallery.

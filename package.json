@@ -13,7 +13,8 @@
     "smugmug-auth": "npx tsx scripts/smugmugAuth.ts",
     "smugmug-sync": "npx tsx scripts/smugmugSync.ts",
     "species-import": "npx tsx scripts/speciesImport.ts",
-    "smugmug-link": "npx tsx scripts/smugmugLink.ts"
+    "smugmug-link": "npx tsx scripts/smugmugLink.ts",
+    "species-enrich": "npx tsx scripts/speciesEnrich.ts"
   },
   "keywords": [
     "sanity"

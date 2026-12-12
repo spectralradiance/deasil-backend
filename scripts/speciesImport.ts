@@ -12,7 +12,8 @@
  *     before anything is republished from Lightroom
  *
  * It never writes a species or location `description`, and never changes a
- * title or slug that already exists.
+ * title or slug that already exists. Species listed in data/species-review.csv
+ * keep the reference data `npm run species-enrich` gave them.
  *
  * Usage:
  *   npm run species-import                  dry run: prints what would change
@@ -35,6 +36,7 @@ import {
   slugify,
   speciesId,
 } from './keywordIds'
+import {readReview} from './speciesReview'
 
 dotenv.config()
 
@@ -95,6 +97,8 @@ async function main() {
   const mutations: Mutation[] = []
 
   // ── Species ────────────────────────────────────────────────────────────────
+  const review = readReview()
+  let reviewedKept = 0
   const seenIds = new Map<string, string>()
   for (const e of entries) {
     const parts = e.keyword_path.split(SEP)
@@ -113,14 +117,23 @@ async function main() {
         slug: {_type: 'slug', current: slugify(cleanName(leaf))},
       },
     })
+    const structure = {
+      keywordPath: e.keyword_path,
+      groupPath: groups.map(cleanName),
+      groupSlugs: cumulativeSlugs(groups),
+      nonNative: isNonNative(leaf),
+    }
+    if (review.has(e.keyword_path)) {
+      // Reviewed: species-enrich owns its reference data.
+      mutations.push({patch: {id, set: structure}})
+      reviewedKept++
+      continue
+    }
     mutations.push({
       patch: {
         id,
         set: compact({
-          keywordPath: e.keyword_path,
-          groupPath: groups.map(cleanName),
-          groupSlugs: cumulativeSlugs(groups),
-          nonNative: isNonNative(leaf),
+          ...structure,
           scientificName: e.scientific_name,
           matchStatus: e.match,
           rank: e.rank,
@@ -255,7 +268,8 @@ async function main() {
     console.log(`  ${missing.length} published photos in species.json aren't in Sanity (skipped):`)
     console.log(`    ${missing.slice(0, 10).join(', ')}${missing.length > 10 ? ', …' : ''}`)
   }
-  console.log(`  ${entries.filter((e) => e.match === 'check').length} species still marked "check"`)
+  console.log(`  ${reviewedKept} reviewed species: reference data left as species-enrich set it`)
+  console.log(`  ${entries.filter((e) => e.match === 'check' && !review.has(e.keyword_path)).length} species still marked "check" (not in data/species-review.csv)`)
   if (stale.length) {
     console.log(`  ${stale.length - kept.length} species no longer in Lightroom to delete:`)
     for (const s of stale.filter((x) => !kept.includes(x)))

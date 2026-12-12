@@ -1,0 +1,76 @@
+keyword_path,scientific_name,note
+# One row per reviewed species keyword (path under Organized > Species).
+# scientific_name empty: the current match is right. Otherwise: the taxon to use instead.
+# `npm run species-enrich` applies this; `npm run species-import` leaves these species' reference data alone.
+Animal > Arthropods > Arachnid > Crab Spider,,family; keyword is general
+Animal > Arthropods > Arachnid > Jumping Spider,,family; keyword is general
+Animal > Arthropods > Arachnid > Orchard spider,Leucauge venusta,orchard orbweaver; the eastern species (Appalachia)
+Animal > Arthropods > Fall Webworm,,
+Animal > Arthropods > Insects > Caterpillar,,order; keyword is general
+Animal > Arthropods > Insects > Cicada,Cicadidae,cicadas proper rather than the whole infraorder
+Animal > Arthropods > Insects > Crane Fly,,
+Animal > Arthropods > Insects > Dragonfly,,
+Animal > Arthropods > Insects > Grasshopper,Caelifera,grasshoppers rather than all Orthoptera
+Animal > Arthropods > Insects > Hover Fly,,
+Animal > Arthropods > Insects > Ladybug,,
+Animal > Arthropods > Insects > Moth,,
+Animal > Arthropods > Insects > Praying Mantis,,could be European mantis; left at order
+Animal > Bird > Herons > Egret,Ardea alba,great egret (Ridgefield / Cascadia)
+Animal > Bird > Owl > Screech Owl,Megascops kennicottii,western screech-owl (Cascadia)
+Animal > Invertebrates > Leech,,
+Animal > Mammal > Black bear,,
+Animal > Mammal > Chipmunk,,photos from both coasts; left at tribe
+Animal > Mammal > Deer > European Fallow Deer,Dama dama,was matched to white-tailed deer
+Animal > Mammal > Grey Wolf,,
+Animal > Mammal > Mole,Talpidae,moles rather than the whole order
+Animal > Mammal > Pocket Gopher,Geomyidae,pocket gophers rather than the suborder
+Animal > Mammal > Red Squirrel,,
+Animal > Mammal > Skunk,,
+Animal > Mammal > Squirrel > Douglas' Squirrel,,
+Animal > Mammal > Squirrel > Grey Squirrel,,eastern gray squirrel; introduced in Portland
+Animal > Reptile & Amphibian > Pacific treefrog,,
+Animal > Reptile & Amphibian > Sagebrush Lizard,,
+Animal > Reptile & Amphibian > Skink,Scincidae,skinks rather than the infraorder
+Animal > Reptile & Amphibian > Snake > Garter Snake,,
+Plantlike > Fungi > Burgundydrop bonnet,,
+Plantlike > Fungi > Cat's Tongue,,
+Plantlike > Fungi > Conifer tuft,,
+Plantlike > Fungi > Coral Fungus,,crown-tipped coral; check the photo
+Plantlike > Fungi > Destroying Angel,Amanita ocreata,western destroying angel (Cascadia)
+Plantlike > Fungi > Dyer's Polypore,,
+Plantlike > Fungi > Eyelash Cup,,
+Plantlike > Fungi > Inky Cap,,
+Plantlike > Fungi > Lepiota rubrotinctoides,,
+Plantlike > Fungi > Lion's Mane,,
+Plantlike > Fungi > Puffball Mushroom,Lycoperdon,puffballs rather than the whole class
+Plantlike > Fungi > Scaly Pholiota,Pholiota squarrosa,shaggy scalycap; the usual "scaly pholiota"
+Plantlike > Fungi > Sulfur Tuft,,
+Plantlike > Lichen > Pixie Cup Lichen,,
+Plantlike > Plants > !! Flowering,,
+Plantlike > Plants > !! Trees > Gray Alder,,
+Plantlike > Plants > Blackberry,,genus; keyword is general
+Plantlike > Plants > Bluebell Bellflower,,
+Plantlike > Plants > Broadleaf Stonecrop,,
+Plantlike > Plants > Bunchberry Dogwood,,
+Plantlike > Plants > Cleavers,,
+Plantlike > Plants > Columbine,Aquilegia,columbines rather than the subfamily
+Plantlike > Plants > Common Elderberry,,
+Plantlike > Plants > Cows Clover,,
+Plantlike > Plants > Death Camas,Toxicoscordion,genus: Fremont's is Californian; the Gorge has meadow death camas
+Plantlike > Plants > Drops of Gold,,
+Plantlike > Plants > Evergreen Bugloss (non-native),,
+Plantlike > Plants > False Solomon's Seal,Maianthemum racemosum,
+Plantlike > Plants > Fern > Maidenhair Fern,Adiantum aleuticum,western maidenhair (Cascadia)
+Plantlike > Plants > Floating Pennywort,,
+Plantlike > Plants > Giant Red Indian Paintbrush,,
+Plantlike > Plants > Grass,Poaceae,grasses rather than the whole order
+Plantlike > Plants > Menzies Fiddleneck,,
+Plantlike > Plants > Mountain Spruce,,
+Plantlike > Plants > Red Elderberry,,
+Plantlike > Plants > Scouler Willow,,
+Plantlike > Plants > Serpent Grass,Bistorta vivipara,alpine bistort; was matched to serpentine reedgrass
+Plantlike > Plants > Wapato,,
+Plantlike > Plants > Western Pasqueflower,,
+Plantlike > Plants > Western Serviceberry,,
+Plantlike > Plants > Western Wood Anemone,,
+Plantlike > Plants > Wood Sorrel,Oxalis oregana,redwood sorrel; creeping woodsorrel is a lawn weed

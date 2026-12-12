@@ -29,7 +29,7 @@ three deep).
   holding `Forest`, `Sky`…
 - A name that matches nothing creates a new album or folder. The photos page
   lists only the folders Animals, Plants & Fungi and Environment, so a new
-  top-level set needs adding to `FOLDER_ORDER` in the site's `photos/page.tsx`.
+  top-level set needs adding to `FOLDER_ORDER` in the site's `photography/page.tsx`.
 - Smart collections work too, e.g. Keywords → contains → `Bird`.
 - The default "deasil.org" collection is not a gallery. Photos published from
   it appear only under their species and places. A smart collection there with
@@ -83,6 +83,13 @@ Species and location descriptions are written in Studio and never overwritten.
 `npm run species-import` (dry run; add `-- --write` to apply) loads scientific
 names, taxonomy, links and Wikipedia summaries from the photo-archive project's
 `reports/species.json`. Run it again whenever that file is regenerated.
+
+`npm run species-enrich` (same dry run / `-- --write`) then applies
+`data/species-review.csv`, where uncertain iNaturalist matches are confirmed
+or corrected, and adds Wikipedia summaries the import didn't have. Species in
+that file keep their reviewed data when the import runs again.
+
+Publishing writes a log to `Documents\LrClassicLogs\DeasilPublish.log`.
 
 `Keywords.lua` and `scripts/keywordIds.ts` hold the same id and slug rules and
 must change together.
