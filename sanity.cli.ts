@@ -5,6 +5,7 @@ export default defineCliConfig({
     projectId: 'ijvdggci',
     dataset: 'production'
   },
+  studioHost: 'deasil',
   deployment: {
     /**
      * Enable auto-updates for studios.

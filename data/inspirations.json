@@ -1,0 +1,872 @@
+[
+  {
+    "title": "The Fountain",
+    "creator": "Darren Aronofsky",
+    "year": 2006,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Fountain",
+    "tags": [
+      "film"
+    ]
+  },
+  {
+    "title": "Princess Mononoke",
+    "creator": "Hayao Miyazaki",
+    "year": 1997,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Princess_Mononoke",
+    "tags": [
+      "film",
+      "anime"
+    ]
+  },
+  {
+    "title": "Ghost in the Shell",
+    "creator": "Mamoru Oshii",
+    "year": 1996,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ghost_in_the_Shell_(1995_film)",
+    "tags": [
+      "film",
+      "anime"
+    ]
+  },
+  {
+    "title": "Serial Experiments Lain",
+    "creator": "Triangle Staff",
+    "year": 1998,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Serial_Experiments_Lain",
+    "tags": [
+      "tv",
+      "anime",
+      "nostalgia"
+    ]
+  },
+  {
+    "title": "Fullmetal Alchemist: Brotherhood",
+    "creator": "Bones",
+    "year": 2009,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Fullmetal_Alchemist:_Brotherhood",
+    "tags": [
+      "tv",
+      "anime",
+      "nostalgia"
+    ]
+  },
+  {
+    "title": "Outlaw Star",
+    "creator": "Sunrise",
+    "year": 1998,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Outlaw_Star#Anime",
+    "tags": [
+      "tv",
+      "anime",
+      "nostalgia"
+    ]
+  },
+  {
+    "title": "Cowboy Bebop",
+    "creator": "Sunrise",
+    "year": 1997,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cowboy_Bebop",
+    "tags": [
+      "tv",
+      "anime",
+      "nostalgia"
+    ]
+  },
+  {
+    "title": "Samurai Champloo",
+    "creator": "Manglobe",
+    "year": 2004,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Samurai_Champloo",
+    "tags": [
+      "tv",
+      "anime",
+      "nostalgia"
+    ]
+  },
+  {
+    "title": "Dragon Ball Z",
+    "creator": "Toei Animation",
+    "year": 1989,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z",
+    "tags": [
+      "tv",
+      "anime",
+      "nostalgia"
+    ]
+  },
+  {
+    "title": "Neon Genesis Evangelion",
+    "creator": "Gainax and Tatsunoko Production",
+    "year": 1995,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Neon_Genesis_Evangelion",
+    "tags": [
+      "tv",
+      "anime",
+      "nostalgia"
+    ]
+  },
+  {
+    "title": "Trigun",
+    "creator": "Yasuhiro Nightow, Madhouse",
+    "year": 1998,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Trigun#Anime",
+    "tags": [
+      "anime",
+      "nostalgia"
+    ]
+  },
+  {
+    "title": "Blue Gender",
+    "creator": "Masashi Abe and Ryōsuke Takahashi",
+    "year": 1999,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Blue_Gender",
+    "tags": [
+      "anime",
+      "nostalgia"
+    ]
+  },
+  {
+    "title": "Sonic 3 & Knuckles",
+    "creator": "Sega",
+    "year": 1994,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_3#Sonic_the_Hedgehog_3_&_Knuckles",
+    "tags": [
+      "game",
+      "nostalgia"
+    ]
+  },
+  {
+    "title": "Zone of the Enders",
+    "creator": "Konami",
+    "year": 2001,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Zone_of_the_Enders_(video_game)",
+    "tags": [
+      "game",
+      "nostalgia"
+    ]
+  },
+  {
+    "title": "Halo: Combat Evolved",
+    "creator": "Bungie",
+    "year": 2003,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Halo:_Combat_Evolved",
+    "tags": [
+      "game",
+      "pc"
+    ]
+  },
+  {
+    "title": "Devil May Cry",
+    "creator": "Capcom",
+    "year": 2001,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Devil_May_Cry",
+    "tags": [
+      "game",
+      "ps2"
+    ]
+  },
+  {
+    "title": "ICO",
+    "creator": "Team Ico",
+    "year": 2001,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ico",
+    "tags": [
+      "game",
+      "ps2"
+    ]
+  },
+  {
+    "title": "Shadow of the Colossus",
+    "creator": "Team Ico",
+    "year": 2001,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Shadow_of_the_Colossus",
+    "tags": [
+      "game",
+      "ps2"
+    ]
+  },
+  {
+    "title": "Journey",
+    "creator": "Thatgamecompany",
+    "year": 2012,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Journey_(2012_video_game)",
+    "tags": [
+      "game",
+      "ps3"
+    ]
+  },
+  {
+    "title": "Dark Souls III",
+    "creator": "FromSoftware",
+    "year": 2016,
+    "preview": "wikipedia",
+    "url": "https://www.bandainamcoent.com/games/dark-souls-iii",
+    "tags": [
+      "game",
+      "pc"
+    ]
+  },
+  {
+    "title": "Fez",
+    "creator": "Polytron Corporation",
+    "year": 2013,
+    "preview": "wikipedia",
+    "url": "http://fezgame.com/",
+    "tags": [
+      "game"
+    ],
+    "wikipediaTitle": "Fez (video game)"
+  },
+  {
+    "title": "Hyper Light Drifter",
+    "creator": "Heart Machine",
+    "year": 2016,
+    "preview": "wikipedia",
+    "url": "http://www.heart-machine.com/",
+    "tags": [
+      "game"
+    ]
+  },
+  {
+    "title": "Celeste",
+    "creator": "Matt Makes Games",
+    "year": 2018,
+    "preview": "wikipedia",
+    "url": "http://www.celestegame.com/",
+    "tags": [
+      "game"
+    ],
+    "wikipediaTitle": "Celeste (video game)"
+  },
+  {
+    "title": "Kirby & the Amazing Mirror",
+    "creator": "HAL Laboratory",
+    "year": 2004,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Kirby_%26_the_Amazing_Mirror",
+    "tags": [
+      "game",
+      "gba",
+      "nostalgia"
+    ]
+  },
+  {
+    "title": "The Legend of Zelda: The Minish Cap",
+    "creator": "Capcom",
+    "year": 2005,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_The_Minish_Cap",
+    "tags": [
+      "game",
+      "gba",
+      "nostalgia"
+    ]
+  },
+  {
+    "title": "Spyro the Dragon",
+    "creator": "Insomniac Games",
+    "year": 1998,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Spyro_the_Dragon",
+    "tags": [
+      "game",
+      "psx",
+      "nostalgia"
+    ]
+  },
+  {
+    "title": "Spyro 2: Ripto's Rage!",
+    "creator": "Insomniac Games",
+    "year": 1999,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Spyro_2:_Ripto%27s_Rage!",
+    "tags": [
+      "game",
+      "psx",
+      "nostalgia"
+    ]
+  },
+  {
+    "title": "Spyro: Year of the Dragon",
+    "creator": "Insomniac Games",
+    "year": 2000,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Spyro:_Year_of_the_Dragon",
+    "tags": [
+      "game",
+      "psx",
+      "nostalgia"
+    ]
+  },
+  {
+    "title": "Mega Man Legends 2",
+    "creator": "Capcom",
+    "year": 2000,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mega_Man_Legends_2",
+    "tags": [
+      "game",
+      "psx",
+      "nostalgia"
+    ]
+  },
+  {
+    "title": "Ape Escape",
+    "creator": "SCE Japan Studio",
+    "year": 2005,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ape_Escape_(video_game)",
+    "tags": [
+      "game",
+      "psx",
+      "nostalgia"
+    ]
+  },
+  {
+    "title": "Guild Wars",
+    "creator": "ArenaNet",
+    "year": 2005,
+    "preview": "wikipedia",
+    "url": "https://www.guildwars.com/en/",
+    "tags": [
+      "game",
+      "pc",
+      "nostalgia"
+    ]
+  },
+  {
+    "title": "Armored Core: For Answer",
+    "creator": "FromSoftware",
+    "year": 2008,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Armored_Core:_For_Answer",
+    "tags": [
+      "game"
+    ]
+  },
+  {
+    "title": "The Hero with a Thousand Faces",
+    "creator": "Joseph Campbell",
+    "year": 1949,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Hero_with_a_Thousand_Faces",
+    "tags": [
+      "book"
+    ]
+  },
+  {
+    "title": "A Brief History of Time",
+    "creator": "Stephen Hawking",
+    "year": 1988,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/A_Brief_History_of_Time",
+    "tags": [
+      "book",
+      "science"
+    ]
+  },
+  {
+    "title": "Unweaving the Rainbow",
+    "creator": "Richard Dawkins",
+    "year": 1998,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Unweaving_the_Rainbow",
+    "tags": [
+      "book",
+      "science"
+    ]
+  },
+  {
+    "title": "The Consolation of Philosophy",
+    "creator": "Boethius",
+    "year": 524,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Consolation_of_Philosophy",
+    "tags": [
+      "book",
+      "philosophy",
+      "poetry"
+    ]
+  },
+  {
+    "title": "Beowulf",
+    "creator": "Unknown",
+    "year": 975,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Beowulf",
+    "tags": [
+      "book",
+      "poetry"
+    ]
+  },
+  {
+    "title": "The Prose Edda",
+    "creator": "Snorri Sturluson",
+    "year": 1220,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Prose_Edda",
+    "tags": [
+      "book",
+      "poetry"
+    ]
+  },
+  {
+    "title": "The Divine Comedy",
+    "creator": "Dante Alighieri",
+    "year": 1320,
+    "preview": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Divine_Comedy",
+    "tags": [
+      "book",
+      "poetry"
+    ]
+  },
+  {
+    "title": "Soundtrack to a Vacant Life",
+    "creator": "The Flashbulb",
+    "year": 2008,
+    "preview": "bandcamp",
+    "url": "https://theflashbulb.bandcamp.com/album/soundtrack-to-a-vacant-life",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "4198308764"
+  },
+  {
+    "title": "Dive",
+    "creator": "Tycho",
+    "year": 2015,
+    "preview": "bandcamp",
+    "url": "https://tycho.bandcamp.com/album/dive",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "3619628392"
+  },
+  {
+    "title": "FEZ OST",
+    "creator": "Disasterpeace",
+    "year": 2012,
+    "preview": "bandcamp",
+    "url": "https://music.disasterpeace.com/album/fez-ost",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "688853505"
+  },
+  {
+    "title": "Hyper Light Drifter OST",
+    "creator": "Disasterpeace",
+    "year": 2016,
+    "preview": "bandcamp",
+    "url": "https://music.disasterpeace.com/album/hyper-light-drifter",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "2303268128"
+  },
+  {
+    "title": "To Live",
+    "creator": "bvdub",
+    "year": 2009,
+    "preview": "bandcamp",
+    "url": "https://bvdub.bandcamp.com/album/to-live",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "2306392998"
+  },
+  {
+    "title": "We Were the Sun",
+    "creator": "bvdub",
+    "year": 2009,
+    "preview": "bandcamp",
+    "url": "https://bvdub.bandcamp.com/album/we-were-the-sun",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "4266696895"
+  },
+  {
+    "title": "The Art of Dying Alone",
+    "creator": "bvdub",
+    "year": 2010,
+    "preview": "bandcamp",
+    "url": "https://bvdub.bandcamp.com/album/the-art-of-dying-alone",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "4075803671"
+  },
+  {
+    "title": "I Remember (Translations of Mørketid)",
+    "creator": "bvdub",
+    "year": 2011,
+    "preview": "bandcamp",
+    "url": "https://bvdub.bandcamp.com/album/i-remember-translations-of-m-rketid",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "1479213977"
+  },
+  {
+    "title": "One Last Look at the Sea",
+    "creator": "bvdub",
+    "year": 2011,
+    "preview": "bandcamp",
+    "url": "https://bvdub.bandcamp.com/album/one-last-look-at-the-sea",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "547930773"
+  },
+  {
+    "title": "Resistance is Beautiful",
+    "creator": "bvdub",
+    "year": 2011,
+    "preview": "bandcamp",
+    "url": "https://bvdubdarla.bandcamp.com/album/resistance-is-beautiful",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "3834218025"
+  },
+  {
+    "title": "Songs For a Friend I Left Behind",
+    "creator": "bvdub",
+    "year": 2011,
+    "preview": "bandcamp",
+    "url": "https://bvdub.bandcamp.com/album/songs-for-a-friend-i-left-behind",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "726201853"
+  },
+  {
+    "title": "The Truth Hurts",
+    "creator": "bvdub & Ian Hawgood",
+    "year": 2011,
+    "preview": "bandcamp",
+    "url": "https://bvdub.bandcamp.com/album/bvdub-ian-hawgood-the-truth-hurts",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "1103152910"
+  },
+  {
+    "title": "Then",
+    "creator": "bvdub",
+    "year": 2011,
+    "preview": "bandcamp",
+    "url": "https://bvdub.bandcamp.com/album/then",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "485530863"
+  },
+  {
+    "title": "Tribes at the Temple of Silence",
+    "creator": "bvdub | Brock Van Wey",
+    "year": 2011,
+    "preview": "bandcamp",
+    "url": "https://bvdub.bandcamp.com/album/tribes-at-the-temple-of-silence",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "32579493"
+  },
+  {
+    "title": "All is Forgiven",
+    "creator": "bvdub | Brock Van Wey",
+    "year": 2012,
+    "preview": "bandcamp",
+    "url": "https://bvdub.bandcamp.com/album/all-is-forgiven",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "2717876220"
+  },
+  {
+    "title": "Serenity",
+    "creator": "bvdub",
+    "year": 2012,
+    "preview": "bandcamp",
+    "url": "https://darlamusic.bandcamp.com/album/serenity",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "2966618244"
+  },
+  {
+    "title": "The First Day",
+    "creator": "bvdub",
+    "year": 2012,
+    "preview": "bandcamp",
+    "url": "https://bvdub.bandcamp.com/album/the-first-day",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "3780479369"
+  },
+  {
+    "title": "A Careful Ecstacy",
+    "creator": "bvdub",
+    "year": 2013,
+    "preview": "bandcamp",
+    "url": "https://bvdubdarla.bandcamp.com/album/a-careful-ecstasy",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "1214424874"
+  },
+  {
+    "title": "Erebus",
+    "creator": "bvdub & Loscil",
+    "year": 2013,
+    "preview": "bandcamp",
+    "url": "https://glacialmovements.bandcamp.com/album/erebus",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "481442721"
+  },
+  {
+    "title": "I'll Only Break Your Heart",
+    "creator": "bvdub",
+    "year": 2014,
+    "preview": "bandcamp",
+    "url": "https://bvdubdarla.bandcamp.com/album/ill-only-break-your-heart",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "2055577654"
+  },
+  {
+    "title": "Home",
+    "creator": "bvdub",
+    "year": 2015,
+    "preview": "bandcamp",
+    "url": "https://bvdub.bandcamp.com/album/brock-van-wey-home",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "200675916"
+  },
+  {
+    "title": "Selected Ambient Works",
+    "creator": "Aphex Twin",
+    "year": 1992,
+    "preview": "bandcamp",
+    "url": "https://apollorecords.bandcamp.com/album/selected-ambient-works-85-92",
+    "tags": [
+      "music",
+      "electronica"
+    ],
+    "bandcampAlbumId": "1881652386"
+  },
+  {
+    "title": "Hail Wind and Hewn Oak",
+    "creator": "Falls of Rauros",
+    "year": 2008,
+    "preview": "bandcamp",
+    "url": "https://fallsofrauros.bandcamp.com/album/hail-wind-and-hewn-oak-2015-remaster",
+    "tags": [
+      "music",
+      "metal"
+    ],
+    "bandcampAlbumId": "3214186951"
+  },
+  {
+    "title": "The Light That Dwells in Rotten Wood",
+    "creator": "Falls of Rauros",
+    "year": 2013,
+    "preview": "bandcamp",
+    "url": "https://fallsofrauros.bandcamp.com/album/the-light-that-dwells-in-rotten-wood-2013-remaster",
+    "tags": [
+      "music",
+      "metal"
+    ],
+    "bandcampAlbumId": "1602169422"
+  },
+  {
+    "title": "Empires of Ash",
+    "creator": "Sojourner",
+    "year": 2016,
+    "preview": "bandcamp",
+    "url": "https://sojournermetal.bandcamp.com/album/empires-of-ash",
+    "tags": [
+      "music",
+      "metal"
+    ],
+    "bandcampAlbumId": "237208640"
+  },
+  {
+    "title": "Mammal",
+    "creator": "Altar of Plagues",
+    "year": 2011,
+    "preview": "none",
+    "url": "https://www.metal-archives.com/albums/Altar_of_Plagues/Mammal/299885",
+    "tags": [
+      "music",
+      "metal"
+    ]
+  },
+  {
+    "title": "White Tomb",
+    "creator": "Altar of Plagues",
+    "year": 2009,
+    "preview": "none",
+    "url": "https://www.metal-archives.com/albums/Altar_of_Plagues/White_Tomb/225046",
+    "tags": [
+      "music",
+      "metal"
+    ]
+  },
+  {
+    "title": "Of Dirt",
+    "creator": "Woman is the Earth",
+    "year": 2009,
+    "preview": "none",
+    "url": "https://www.metal-archives.com/albums/Woman_Is_the_Earth/Of_Dirt/339409",
+    "tags": [
+      "music",
+      "metal"
+    ]
+  },
+  {
+    "title": "This Place That Contains My Spirit",
+    "creator": "Woman is the Earth",
+    "year": 2011,
+    "preview": "bandcamp",
+    "url": "https://womanistheearth.bandcamp.com/album/this-place-that-contains-my-spirit",
+    "tags": [
+      "music",
+      "metal"
+    ],
+    "bandcampAlbumId": "469308340"
+  },
+  {
+    "title": "Two Hunters",
+    "creator": "Wolves in the Throne Room",
+    "year": 2007,
+    "preview": "bandcamp",
+    "url": "https://wolvesinthethroneroom.bandcamp.com/album/two-hunters",
+    "tags": [
+      "music",
+      "metal"
+    ],
+    "bandcampAlbumId": "2456241413"
+  },
+  {
+    "title": "Celestial Lineage",
+    "creator": "Wolves in the Throne Room",
+    "year": 2011,
+    "preview": "bandcamp",
+    "url": "https://wolvesinthethroneroom.bandcamp.com/album/celestial-lineage",
+    "tags": [
+      "music",
+      "metal"
+    ],
+    "bandcampAlbumId": "734137787"
+  },
+  {
+    "title": "In Turmoil",
+    "creator": "ANCST",
+    "year": 2014,
+    "preview": "bandcamp",
+    "url": "https://angstnoise.bandcamp.com/album/in-turmoil",
+    "tags": [
+      "music",
+      "metal"
+    ],
+    "bandcampAlbumId": "3589489578"
+  },
+  {
+    "title": "The Gathering Wilderness",
+    "creator": "Primordial",
+    "year": 2005,
+    "preview": "bandcamp",
+    "url": "https://primordialofficial.bandcamp.com/album/the-gathering-wilderness",
+    "tags": [
+      "music",
+      "metal"
+    ],
+    "bandcampAlbumId": "419868551"
+  },
+  {
+    "title": "Sunbather",
+    "creator": "Deafheaven",
+    "year": 2013,
+    "preview": "bandcamp",
+    "url": "https://deafheavens.bandcamp.com/album/sunbather",
+    "tags": [
+      "music",
+      "metal"
+    ],
+    "bandcampAlbumId": "4022394178"
+  },
+  {
+    "title": "Roads to the North",
+    "creator": "Panopticon",
+    "year": 2014,
+    "preview": "bandcamp",
+    "url": "https://thetruepanopticon.bandcamp.com/album/roads-to-the-north",
+    "tags": [
+      "music",
+      "metal"
+    ],
+    "bandcampAlbumId": "3456041268"
+  },
+  {
+    "title": "Kentucky",
+    "creator": "Panopticon",
+    "year": 2012,
+    "preview": "bandcamp",
+    "url": "https://thetruepanopticon.bandcamp.com/album/kentucky",
+    "tags": [
+      "music",
+      "metal"
+    ],
+    "bandcampAlbumId": "2235870668"
+  }
+]
