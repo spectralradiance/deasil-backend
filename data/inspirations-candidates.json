@@ -1,0 +1,767 @@
+[
+  {
+    "title": "Braiding Sweetgrass",
+    "creator": "Robin Wall Kimmerer",
+    "year": 2013,
+    "tags": [
+      "book",
+      "ecology"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Braiding_Sweetgrass",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "A Sand County Almanac",
+    "creator": "Aldo Leopold",
+    "year": 1949,
+    "tags": [
+      "book",
+      "ecology"
+    ],
+    "url": "https://en.wikipedia.org/wiki/A_Sand_County_Almanac",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "The Spell of the Sensuous",
+    "creator": "David Abram",
+    "year": 1996,
+    "tags": [
+      "book",
+      "ecology",
+      "philosophy"
+    ],
+    "url": "https://en.wikipedia.org/wiki/David_Abram",
+    "preview": "none"
+  },
+  {
+    "title": "The Practice of the Wild",
+    "creator": "Gary Snyder",
+    "year": 1990,
+    "tags": [
+      "book",
+      "ecology",
+      "philosophy"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Gary_Snyder",
+    "preview": "none"
+  },
+  {
+    "title": "Walden",
+    "creator": "Henry David Thoreau",
+    "year": 1854,
+    "tags": [
+      "book",
+      "ecology",
+      "philosophy"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Walden",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Pilgrim at Tinker Creek",
+    "creator": "Annie Dillard",
+    "year": 1974,
+    "tags": [
+      "book",
+      "ecology"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Pilgrim_at_Tinker_Creek",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "The Living Mountain",
+    "creator": "Nan Shepherd",
+    "year": 1977,
+    "tags": [
+      "book",
+      "ecology"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Nan_Shepherd",
+    "preview": "none"
+  },
+  {
+    "title": "Turtle Island",
+    "creator": "Gary Snyder",
+    "year": 1974,
+    "tags": [
+      "book",
+      "ecology",
+      "poetry"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Turtle_Island_(book)",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "The Dream of the Earth",
+    "creator": "Thomas Berry",
+    "year": 1988,
+    "tags": [
+      "book",
+      "ecology",
+      "philosophy"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Thomas_Berry",
+    "preview": "none"
+  },
+  {
+    "title": "Desert Solitaire",
+    "creator": "Edward Abbey",
+    "year": 1968,
+    "tags": [
+      "book",
+      "ecology"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Desert_Solitaire",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Laudato si'",
+    "creator": "Pope Francis",
+    "year": 2015,
+    "tags": [
+      "book",
+      "ecology",
+      "philosophy"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Laudato_si%27",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "The Overstory",
+    "creator": "Richard Powers",
+    "year": 2018,
+    "tags": [
+      "book",
+      "ecology"
+    ],
+    "url": "https://en.wikipedia.org/wiki/The_Overstory",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Entangled Life",
+    "creator": "Merlin Sheldrake",
+    "year": 2020,
+    "tags": [
+      "book",
+      "ecology",
+      "science"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Entangled_Life",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "The Hidden Life of Trees",
+    "creator": "Peter Wohlleben",
+    "year": 2015,
+    "tags": [
+      "book",
+      "ecology",
+      "science"
+    ],
+    "url": "https://en.wikipedia.org/wiki/The_Hidden_Life_of_Trees",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "The Mushroom at the End of the World",
+    "creator": "Anna Lowenhaupt Tsing",
+    "year": 2015,
+    "tags": [
+      "book",
+      "ecology"
+    ],
+    "url": "https://en.wikipedia.org/wiki/The_Mushroom_at_the_End_of_the_World",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Tao Te Ching",
+    "creator": "Laozi",
+    "year": -400,
+    "tags": [
+      "book",
+      "philosophy",
+      "poetry"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Tao_Te_Ching",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "The Mantle",
+    "creator": "Agalloch",
+    "year": 2002,
+    "tags": [
+      "music",
+      "metal",
+      "nature"
+    ],
+    "url": "https://agalloch.bandcamp.com/album/the-mantle-deluxe-edition",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "2901770152"
+  },
+  {
+    "title": "Pale Folklore",
+    "creator": "Agalloch",
+    "year": 1999,
+    "tags": [
+      "music",
+      "metal",
+      "nature"
+    ],
+    "url": "https://agalloch.bandcamp.com/album/pale-folklore-deluxe-edition",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "2014581592"
+  },
+  {
+    "title": "Marrow of the Spirit",
+    "creator": "Agalloch",
+    "year": 2010,
+    "tags": [
+      "music",
+      "metal",
+      "nature"
+    ],
+    "url": "https://agalloch.bandcamp.com/album/marrow-of-the-spirit",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "1594178988"
+  },
+  {
+    "title": "Ashes Against the Grain",
+    "creator": "Agalloch",
+    "year": 2006,
+    "tags": [
+      "music",
+      "metal",
+      "nature"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Ashes_Against_the_Grain",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Diadem of 12 Stars",
+    "creator": "Wolves in the Throne Room",
+    "year": 2006,
+    "tags": [
+      "music",
+      "metal",
+      "nature"
+    ],
+    "url": "https://wolvesinthethroneroom.bandcamp.com/album/diadem-of-12-stars",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "477652389"
+  },
+  {
+    "title": "Thrice Woven",
+    "creator": "Wolves in the Throne Room",
+    "year": 2017,
+    "tags": [
+      "music",
+      "metal",
+      "nature"
+    ],
+    "url": "https://wolvesinthethroneroom.bandcamp.com/album/thrice-woven",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "3858804827"
+  },
+  {
+    "title": "Primordial Arcana",
+    "creator": "Wolves in the Throne Room",
+    "year": 2021,
+    "tags": [
+      "music",
+      "metal",
+      "nature"
+    ],
+    "url": "https://wolvesinthethroneroom.bandcamp.com/album/primordial-arcana-north-america-edition",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "1297040587"
+  },
+  {
+    "title": "Autumn Eternal",
+    "creator": "Panopticon",
+    "year": 2015,
+    "tags": [
+      "music",
+      "metal",
+      "nature"
+    ],
+    "url": "https://thetruepanopticon.bandcamp.com/album/autumn-eternal",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "572749934"
+  },
+  {
+    "title": "The Scars of Man on the Once Nameless Wilderness",
+    "creator": "Panopticon",
+    "year": 2018,
+    "tags": [
+      "music",
+      "metal",
+      "nature"
+    ],
+    "url": "https://thetruepanopticon.bandcamp.com/album/the-scars-of-man-on-the-once-nameless-wilderness-i-and-ii",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "3878117950"
+  },
+  {
+    "title": "Vigilance Perennial",
+    "creator": "Falls of Rauros",
+    "year": 2017,
+    "tags": [
+      "music",
+      "metal",
+      "nature"
+    ],
+    "url": "https://fallsofrauros.bandcamp.com/album/vigilance-perennial",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "3069162486"
+  },
+  {
+    "title": "Aura",
+    "creator": "Saor",
+    "year": 2014,
+    "tags": [
+      "music",
+      "metal",
+      "nature"
+    ],
+    "url": "https://saor.bandcamp.com/album/aura",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "2677732706"
+  },
+  {
+    "title": "Forgotten Paths",
+    "creator": "Saor",
+    "year": 2019,
+    "tags": [
+      "music",
+      "metal",
+      "nature"
+    ],
+    "url": "https://saor.bandcamp.com/album/forgotten-paths",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "535659010"
+  },
+  {
+    "title": "Autumn Aurora",
+    "creator": "Drudkh",
+    "year": 2004,
+    "tags": [
+      "music",
+      "metal",
+      "nature"
+    ],
+    "url": "https://drudkh.bandcamp.com/album/autumn-aurora",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "1283341554"
+  },
+  {
+    "title": "Bergtatt",
+    "creator": "Ulver",
+    "year": 1995,
+    "tags": [
+      "music",
+      "metal",
+      "nature"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Bergtatt_%E2%80%93_Et_eeventyr_i_5_capitler",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "VI: Flora",
+    "creator": "Botanist",
+    "year": 2019,
+    "tags": [
+      "music",
+      "metal",
+      "nature"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Botanist_(band)",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Im Wald",
+    "creator": "Paysage d'Hiver",
+    "year": 2020,
+    "tags": [
+      "music",
+      "metal",
+      "nature"
+    ],
+    "url": "https://paysagedhiver.bandcamp.com/album/im-wald",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "2558868122"
+  },
+  {
+    "title": "Anarchic",
+    "creator": "Skagos",
+    "year": 2012,
+    "tags": [
+      "music",
+      "metal",
+      "nature"
+    ],
+    "url": "https://skagos.bandcamp.com/album/anarchic",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "95228431"
+  },
+  {
+    "title": "Runaljod – gap var Ginnunga",
+    "creator": "Wardruna",
+    "year": 2009,
+    "tags": [
+      "music",
+      "folk",
+      "nature"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Runaljod_%E2%80%93_Gap_Var_Ginnunga",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Runaljod – Ragnarok",
+    "creator": "Wardruna",
+    "year": 2016,
+    "tags": [
+      "music",
+      "folk",
+      "nature"
+    ],
+    "url": "https://wardruna.bandcamp.com/album/runaljod-ragnarok",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "2598998382"
+  },
+  {
+    "title": "Kvitravn",
+    "creator": "Wardruna",
+    "year": 2021,
+    "tags": [
+      "music",
+      "folk",
+      "nature"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Einar_Selvik",
+    "preview": "none"
+  },
+  {
+    "title": "Skald",
+    "creator": "Wardruna",
+    "year": 2018,
+    "tags": [
+      "music",
+      "folk",
+      "nature"
+    ],
+    "url": "https://wardruna.bandcamp.com/album/skald",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "312480870"
+  },
+  {
+    "title": "Ofnir",
+    "creator": "Heilung",
+    "year": 2015,
+    "tags": [
+      "music",
+      "folk",
+      "nature"
+    ],
+    "url": "https://heilung.bandcamp.com/album/ofnir",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "3381752389"
+  },
+  {
+    "title": "Futha",
+    "creator": "Heilung",
+    "year": 2019,
+    "tags": [
+      "music",
+      "folk",
+      "nature"
+    ],
+    "url": "https://heilung.bandcamp.com/album/futha",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "969575319"
+  },
+  {
+    "title": "Folkesange",
+    "creator": "Myrkur",
+    "year": 2020,
+    "tags": [
+      "music",
+      "folk",
+      "nature"
+    ],
+    "url": "https://myrkur.bandcamp.com/album/folkesange",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "2926876501"
+  },
+  {
+    "title": "Substrata",
+    "creator": "Biosphere",
+    "year": 1997,
+    "tags": [
+      "music",
+      "ambient",
+      "nature"
+    ],
+    "url": "https://biosphere.bandcamp.com/album/substrata",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "616828950"
+  },
+  {
+    "title": "Königsforst",
+    "creator": "Gas",
+    "year": 1999,
+    "tags": [
+      "music",
+      "ambient",
+      "nature"
+    ],
+    "url": "https://kompakt-gas.bandcamp.com/album/k-nigsforst",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "2800129694"
+  },
+  {
+    "title": "Green",
+    "creator": "Hiroshi Yoshimura",
+    "year": 1986,
+    "tags": [
+      "music",
+      "ambient",
+      "nature"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Green_(Hiroshi_Yoshimura_album)",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Blade Runner",
+    "creator": "Ridley Scott",
+    "year": 1982,
+    "tags": [
+      "film",
+      "cyberpunk"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Blade_Runner",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Blade Runner 2049",
+    "creator": "Denis Villeneuve",
+    "year": 2017,
+    "tags": [
+      "film",
+      "cyberpunk"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Blade_Runner_2049",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Akira",
+    "creator": "Katsuhiro Otomo",
+    "year": 1988,
+    "tags": [
+      "film",
+      "anime",
+      "cyberpunk"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Akira_(1988_film)",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "The Matrix",
+    "creator": "The Wachowskis",
+    "year": 1999,
+    "tags": [
+      "film",
+      "cyberpunk"
+    ],
+    "url": "https://en.wikipedia.org/wiki/The_Matrix",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Ghost in the Shell: Stand Alone Complex",
+    "creator": "Production I.G",
+    "year": 2002,
+    "tags": [
+      "tv",
+      "anime",
+      "cyberpunk"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Ghost_in_the_Shell:_Stand_Alone_Complex",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Ergo Proxy",
+    "creator": "Manglobe",
+    "year": 2006,
+    "tags": [
+      "tv",
+      "anime",
+      "cyberpunk"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Ergo_Proxy",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Texhnolyze",
+    "creator": "Madhouse",
+    "year": 2003,
+    "tags": [
+      "tv",
+      "anime",
+      "cyberpunk"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Texhnolyze",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Cyberpunk: Edgerunners",
+    "creator": "Studio Trigger",
+    "year": 2022,
+    "tags": [
+      "tv",
+      "anime",
+      "cyberpunk"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Cyberpunk:_Edgerunners",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Neuromancer",
+    "creator": "William Gibson",
+    "year": 1984,
+    "tags": [
+      "book",
+      "cyberpunk"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Neuromancer",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Do Androids Dream of Electric Sheep?",
+    "creator": "Philip K. Dick",
+    "year": 1968,
+    "tags": [
+      "book",
+      "cyberpunk"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Do_Androids_Dream_of_Electric_Sheep%3F",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Snow Crash",
+    "creator": "Neal Stephenson",
+    "year": 1992,
+    "tags": [
+      "book",
+      "cyberpunk"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Snow_Crash",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Altered Carbon",
+    "creator": "Richard K. Morgan",
+    "year": 2002,
+    "tags": [
+      "book",
+      "cyberpunk"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Altered_Carbon",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Deus Ex",
+    "creator": "Ion Storm",
+    "year": 2000,
+    "tags": [
+      "game",
+      "pc",
+      "cyberpunk"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Deus_Ex_(video_game)",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Deus Ex: Human Revolution",
+    "creator": "Eidos-Montréal",
+    "year": 2011,
+    "tags": [
+      "game",
+      "pc",
+      "cyberpunk"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Deus_Ex:_Human_Revolution",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "System Shock",
+    "creator": "Looking Glass Technologies",
+    "year": 1994,
+    "tags": [
+      "game",
+      "pc",
+      "cyberpunk"
+    ],
+    "url": "https://en.wikipedia.org/wiki/System_Shock",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Cyberpunk 2077",
+    "creator": "CD Projekt Red",
+    "year": 2020,
+    "tags": [
+      "game",
+      "pc",
+      "cyberpunk"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Cyberpunk_2077",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "VA-11 Hall-A",
+    "creator": "Sukeban Games",
+    "year": 2016,
+    "tags": [
+      "game",
+      "pc",
+      "cyberpunk"
+    ],
+    "url": "https://en.wikipedia.org/wiki/VA-11_Hall-A",
+    "preview": "wikipedia"
+  },
+  {
+    "title": "Dangerous Days",
+    "creator": "Perturbator",
+    "year": 2014,
+    "tags": [
+      "music",
+      "electronica",
+      "cyberpunk"
+    ],
+    "url": "https://perturbator.bandcamp.com/album/dangerous-days",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "3272301169"
+  },
+  {
+    "title": "The Uncanny Valley",
+    "creator": "Perturbator",
+    "year": 2016,
+    "tags": [
+      "music",
+      "electronica",
+      "cyberpunk"
+    ],
+    "url": "https://perturbator.bandcamp.com/album/the-uncanny-valley",
+    "preview": "bandcamp",
+    "bandcampAlbumId": "99843590"
+  },
+  {
+    "title": "Ghost in the Shell",
+    "addTags": [
+      "cyberpunk"
+    ]
+  },
+  {
+    "title": "Serial Experiments Lain",
+    "addTags": [
+      "cyberpunk"
+    ]
+  }
+]
